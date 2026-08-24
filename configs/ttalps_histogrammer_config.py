@@ -5,6 +5,8 @@ from TTAlpsHistogrammerConfigHelper import TTAlpsHistogrammerConfigHelper
 
 from ttalps_histogrammer_files_config import skim, applyScaleFactors, year, sample_path
 
+from ttalps_abcd_collections import get_abcd_regions_collections
+
 from ttalps_skimmer_looseSemimuonic_config import eventCuts as looseEventCuts
 from ttalps_skimmer_signalLike_semimuonic_config import eventCuts as signalEventCuts
 # defining eventCuts as the loose eventCuts and replacing MET pt from signal eventCuts
@@ -123,6 +125,19 @@ muonMatchingParams = {
     # "ProxDR" : 0.1
 }
 
+# Max Lxy cuts in cm
+# Used for dimuon Lxy uncertainty: Pat: 6 cm, PatDSA: 300 cm, DSA: 300 cm
+# Setting maxLxyCuts to 9999 cm as default (no cut)
+maxLxyCuts = {
+  "Pat": 9999,
+  "PatDSA": 9999,
+  "DSA": 9999,
+}
+
+# Selecting ABCD regions to run over, options are any combinations of "ABCD", eg. "A", "D", "ABC" or "ABCD"
+run_ABCD_regions = "ABCD"
+abcdRegionsCollections = get_abcd_regions_collections()
+
 muonVertexBaselineSelection = [
     "InvariantMassCut",
     "DeltaRCut",
@@ -143,13 +158,13 @@ if dimuonSelection == "":
 
 muonVertexCollections = {
     "SRDimuons": ("BestPFIsoDimuonVertex", muonVertexBaselineSelection + ["PFRelIsolationCut", "BestDimuonVertex"]),
-    "SRDimuonsNoChi2": ("BestPFIsoDimuonVertex", muonVertexBaselineSelection + ["PFRelIsolationCut", "BestDimuonVertex"]),
-    "SRDimuonsNoPATIso": ("BestPFIsoDimuonVertex", muonVertexBaselineSelection + ["PFRelIsolationCut", "BestDimuonVertex"]),
+    "SRDimuonsMaxDxyDz": ("BestPFIsoDimuonVertex", muonVertexBaselineSelection + ["MaxDxyDzCut", "PFRelIsolationCut", "BestDimuonVertex"]),
     "SRDimuonsDPhiBetweenMuonpTAndLxy": ("BestPFIsoDimuonVertex", muonVertexBaselineSelection + ["DPhiBetweenMuonpTAndLxyCut", "PFRelIsolationCut", "BestDimuonVertex"]),
     "SRDimuonsHitsInFrontOfVertex": ("BestPFIsoDimuonVertex", muonVertexBaselineSelection + ["HitsInFrontOfVertexCut", "PFRelIsolationCut", "BestDimuonVertex"]),
     "JPsiDimuons": ("BestDimuonVertex", muonVertexBaselineSelection + ["BestDimuonVertex"]),
     "JPsiDimuonsPatDSA": ("BestDimuonVertex", muonVertexBaselineSelection + ["BestDimuonVertexPatDSA"]),
     "SSDimuons": ("BestPFIsoDimuonVertex", muonVertexBaselineSelection + ["PFRelIsolationCut", "BestDimuonVertex"]),
+    "Chi2Dimuons": ("BestPFIsoDimuonVertex", muonVertexBaselineSelection + ["PFRelIsolationCut", "BestDimuonVertex"]),
 }
 muonVertexCollection = muonVertexCollections[dimuonSelection] if dimuonSelection is not None else None
 # input for muonVertexCollection, options are LooseMuonsVertexSegmentMatch, LooseNonLeadingMuonsVertexSegmentMatch, LooseNonTriggerMuonsVertexSegmentMatch

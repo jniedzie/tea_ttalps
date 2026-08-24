@@ -280,7 +280,7 @@ map<string, float> TTAlpsEvent::GetDimuonEfficiencyScaleFactors() {
 
   // Get empty SFs to initiate all possible variation names for the HistogamHandlers
   vector<CorrectionArgType> args_;
-  args_.push_back((double)5.0);
+  args_.push_back((long)5.0);
   map<string, float> dimuonEffSF_ = scaleFactorsManager.GetDimuonScaleFactors("dimuonEff_Pat", args_);
   for (auto& [name, weight] : dimuonEffSF_) {
     dimuonEffSF[name] = -1.0;
@@ -299,7 +299,7 @@ map<string, float> TTAlpsEvent::GetDimuonEfficiencyScaleFactors() {
     if (dimuonVertex->IsPatDSADimuon()) {
       auto genMuonCollection = event->GetCollection("GenPart");
       string resonanceCategory = dimuonVertex->GetGenMotherResonanceCategory(genMuonCollection, event);
-      double resonance = 0.0;
+      long resonance = 0.0;
       if (resonanceCategory == "FromALP" || resonanceCategory == "Resonant")
         resonance = 1.0;
       args.push_back(resonance);
