@@ -459,6 +459,9 @@ void TTAlpsHistogramFiller::FillMuonVertexHistograms(const shared_ptr<Event> eve
   histogramsHandler->Fill(name + "_3Dangle", dimuon->Get3DOpeningAngle());
   histogramsHandler->Fill(name + "_cos3Dangle", dimuon->GetCosine3DOpeningAngle());
   histogramsHandler->Fill(name + "_nSegments", dimuon->GetTotalNumberOfSegments());
+  
+  histogramsHandler->Fill(name + "_logNormChi2", TMath::Log10(float(dimuon->Get("normChi2"))));
+  histogramsHandler->Fill(name + "_logDca", TMath::Log10(float(dimuon->Get("dca"))));
 
   histogramsHandler->Fill(name + "_logDca", TMath::Log10(dimuon->GetAs<float>("dca")));
   histogramsHandler->Fill(name + "_logNormChi2", TMath::Log10(dimuon->GetAs<float>("normChi2")));

@@ -102,8 +102,8 @@ class TTAlpsHistogrammerConfigHelper:
 
         "deltaIso03": (100, 0, 10),
         "deltaIso04": (100, 0, 10),
-        "logDeltaIso03": (100, -9, 5),
-        "logDeltaIso04": (100, -9, 5),
+        "logDeltaIso03": (100, -7, 5),
+        "logDeltaIso04": (100, -7, 5),
         "deltaSquaredIso03": (100, 0, 10),
         "deltaSquaredIso04": (100, 0, 10),
         "logDeltaSquaredIso03": (100, -7, 5),

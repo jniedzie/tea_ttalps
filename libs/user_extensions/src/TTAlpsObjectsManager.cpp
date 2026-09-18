@@ -179,8 +179,8 @@ void TTAlpsObjectsManager::InsertNonLeadingLooseMuonsCollections(shared_ptr<Even
   for (auto muon : *looseDSAMuons) {
     bool matchFound = asNanoMuon(muon)->HasPATSegmentMatch(leadingTightMuonCollection, event, segmentRatio);
     if (matchFound) continue;
-    matchFound = asNanoMuon(muon)->HasPATProximityDRMatch(leadingTightMuon, event, maxProxDR);
-    if (matchFound) continue;
+    // matchFound = asNanoMuon(muon)->HasPATProximityDRMatch(leadingTightMuon, event, maxProxDR);
+    // if (matchFound) continue;
     looseMuons->push_back(muon);
   }
   looseMuonsVertex = asNanoEvent(event)->GetVerticesForMuons(asNanoMuons(looseMuons));
@@ -606,8 +606,8 @@ void TTAlpsObjectsManager::InsertMuonTriggerCollections(shared_ptr<Event> event)
     int minDR_idx = -1;
     float maxDR = 0.3;
     TLorentzVector muonTrigger4Vector;
-    ;
-    muonTrigger4Vector.SetPtEtaPhiM(leadingMuonTrigger->Get("pt"), leadingMuonTrigger->Get("eta"), leadingMuonTrigger->Get("phi"), 0.105);
+    
+    muonTrigger4Vector.SetPtEtaPhiM(leadingMuonTrigger->GetAs<float>("pt"), leadingMuonTrigger->GetAs<float>("eta"), leadingMuonTrigger->GetAs<float>("phi"), 0.105);
     for (int i = 0; i < tightMuons->size(); i++) {
       auto muon = tightMuons->at(i);
       auto muon4Vector = asNanoMuon(muon)->GetFourVector();

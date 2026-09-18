@@ -18,7 +18,7 @@ args = parser.parse_args()
 base_config_path = args.config
 
 variables = (
-    # displacement
+    # # displacement
     "logLxy",
     "logLxySignificance",
     "logDxyPVTraj1",

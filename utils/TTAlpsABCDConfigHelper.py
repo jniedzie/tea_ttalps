@@ -97,3 +97,37 @@ class TTAlpsABCDConfigHelper:
             )
         )
     return background_samples, backgrounds
+
+  def get_background_in_signal_samples(self):
+    background_samples = []
+    backgrounds = []
+
+    for name in dasSignals2018:
+      backgrounds.append(name.split("/")[-1])
+
+      background_samples.append(
+          Sample(
+              name=name.split("/")[-1],
+              file_path=f"{self.base_path}/{name}/{self.background_skim[0]}/{self.background_hist_path}/histograms.root",
+              type=SampleType.background,
+              cross_sections=self.cross_sections,
+          )
+      )
+    return background_samples, backgrounds
+
+  def get_background_in_signal_samples(self):
+    background_samples = []
+    backgrounds = []
+
+    for name in dasSignals2018:
+      backgrounds.append(name.split("/")[-1])
+
+      background_samples.append(
+          Sample(
+              name=name.split("/")[-1],
+              file_path=f"{self.base_path}/{name}/{self.background_skim[0]}/{self.background_hist_path}/histograms.root",
+              type=SampleType.background,
+              cross_sections=self.cross_sections,
+          )
+      )
+    return background_samples, backgrounds

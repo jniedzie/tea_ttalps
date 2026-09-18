@@ -280,7 +280,7 @@ map<string, float> TTAlpsEvent::GetDimuonEfficiencyScaleFactors() {
 
   // Get empty SFs to initiate all possible variation names for the HistogamHandlers
   vector<CorrectionArgType> args_;
-  args_.push_back((long)5.0);
+  args_.push_back(5.0);
   map<string, float> dimuonEffSF_ = scaleFactorsManager.GetDimuonScaleFactors("dimuonEff_Pat", args_);
   for (auto& [name, weight] : dimuonEffSF_) {
     dimuonEffSF[name] = -1.0;
