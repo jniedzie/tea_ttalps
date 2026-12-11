@@ -81,7 +81,7 @@ int main(int argc, char **argv) {
         ttalpsObjectsManager->InsertRevertedMatchedDSAMuonVertexCollection(event);
       }
     }
-    map<string, float> eventWeights = {{"default", 1.0}};
+    map<string, double> eventWeights = {{"default", 1.0}};
     eventWeights = asTTAlpsEvent(event)->GetEventWeights();
     histogramsHandler->SetEventWeights(eventWeights);
     

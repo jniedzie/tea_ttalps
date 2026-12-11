@@ -29,7 +29,7 @@ TTAlpsEvent::TTAlpsEvent(std::shared_ptr<Event> event_) : event(event_) {
   }
 }
 
-map<string, float> TTAlpsEvent::GetEventWeights() {
+map<string, double> TTAlpsEvent::GetEventWeights() {
   auto nanoEvent = asNanoEvent(event);
 
   nanoEventProcessor->ApplyJetEnergyScaleCorrections(nanoEvent);
@@ -70,7 +70,7 @@ map<string, float> TTAlpsEvent::GetEventWeights() {
   
   map<string,float> dimuonEffSF = GetDimuonEfficiencyScaleFactors();
 
-  map<string, float> scaleFactorMap;
+  map<string, double> scaleFactorMap;
   scaleFactorMap["default"] = genWeight * pileupSF["systematic"] * muonTriggerSF["systematic"] * L1PreFiringWeight["systematic"] * btagSF["systematic"] * PUjetIDSF["systematic"] *
                               muonSF["systematic"] * dimuonEffSF["systematic"] * DSAEffSF["systematic"] * metXYcorrections["systematic"] * metJECSFs["systematic"];
   vector<map<string, float> *> scaleFactorMaps = {&pileupSF, &muonTriggerSF, &L1PreFiringWeight, &btagSF, &PUjetIDSF, &muonSF, &dimuonEffSF, &DSAEffSF, &jecUnc, &jerUnc, &metJecUnc, &metJerUnc, &metUnclEnergySFs};

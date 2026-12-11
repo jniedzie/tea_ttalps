@@ -20,7 +20,7 @@ class TTAlpsEvent {
   T GetAs(std::string branchName) { return event->GetAs<T>(branchName); }
   std::shared_ptr<PhysicsObjects> GetCollection(std::string name) const { return event->GetCollection(name); }
   
-  std::map<std::string,float> GetEventWeights();
+  std::map<std::string, double> GetEventWeights();
 
   // returns all Loose (PAT and DSA) muons in the event. If matchingParams are defined it returns the collection after the first matching
   std::shared_ptr<NanoMuons> GetAllLooseMuons();
