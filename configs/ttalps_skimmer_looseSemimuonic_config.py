@@ -11,6 +11,8 @@ scaleFactors = get_scale_factors(year)
 
 nEvents = -1
 
+#treeOutputFilePath = f"/data/dust/user/{os.environ['USER']}/ttalps_cms"
+
 applyLooseSkimming = True
 applyTTZLikeSkimming = False
 

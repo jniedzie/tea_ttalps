@@ -7,6 +7,7 @@ from ttalps_histogrammer_files_config import skim, applyScaleFactors, year, samp
 
 from ttalps_skimmer_looseSemimuonic_config import eventCuts as looseEventCuts
 from ttalps_skimmer_signalLike_semimuonic_config import eventCuts as signalEventCuts
+from ttalps_gen_efficiencies import get_gen_efficiency,gen_efficiencies
 # defining eventCuts as the loose eventCuts and replacing MET pt from signal eventCuts
 eventCuts = {
     **looseEventCuts,
@@ -28,7 +29,14 @@ datasetName = sample_path.split("/")[-1]
 if "tta" in datasetName:
   datasetName = "tta"
 
+
 nEvents = -1
+apply_signal_gen_efficiencies = True
+
+if apply_signal_gen_efficiencies:
+  genEfficiency = get_gen_efficiency(sample_path, year)  # raises if a signal sample has no efficiency
+else:
+  genEfficiency = 1.0
 
 # Should dimuon checks be skipped? Used for tt̄ CR, where we don't have dimuons
 ignoreDimuons = False

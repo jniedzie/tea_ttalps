@@ -8,6 +8,8 @@ scaleFactors = get_scale_factors(year)
 
 nEvents = -1
 
+treeOutputFilePath = "/afs/desy.de/user/c/cazzanig/private/tea_ttalps/tea_ttalps/test_skim.root"
+
 applyLooseSkimming = False
 applyTTZLikeSkimming = False
 

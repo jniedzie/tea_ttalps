@@ -2,7 +2,7 @@ import teaHelpers as tea
 
 from ttalps_samples_list import dasData2016preVFP, dasBackgrounds2016preVFP, dasSignals2016preVFP
 from ttalps_samples_list import dasData2016postVFP, dasBackgrounds2016postVFP, dasSignals2016postVFP
-from ttalps_samples_list import dasData2017, dasBackgrounds2017, dasSignals2017
+from ttalps_samples_list import dasData2017, dasBackgrounds2017, dasSignals2017, dasSignals2017_new
 from ttalps_samples_list import dasData2018, dasBackgrounds2018, dasSignals2018
 
 from ttalps_samples_list import dasData2022preEE, dasBackgrounds2022preEE, dasSignals2022preEE
@@ -12,8 +12,13 @@ from ttalps_samples_list import dasData2023preBPix, dasBackgrounds2023preBPix, d
 from ttalps_samples_list import dasData2023postBPix, dasBackgrounds2023postBPix, dasSignals2023postBPix
 import os
 
+#for production
 max_files = -1
-samples = dasBackgrounds2018.keys()
+samples = dasSignals2017_new.keys()
+
+#for testing
+#max_files = 1
+#samples = ["signals2017_new/tta_mAlp-0p35GeV_ctau-1e4mm"]
 
 # Loose semimuonic skim
 # skim = ("skimmed_looseSemimuonic_v3_merged", "", "")
@@ -54,6 +59,7 @@ skim = ("skimmed_looseSemimuonic_v3_SR", "SRDimuons", "LooseNonLeadingMuonsVerte
 # skim = ("skimmed_looseSemimuonic_v2_SR_segmentMatch1p5", "SRDimuons", "LooseMuonsVertexSegmentMatch")
 
 year = tea.get_year_from_samples(samples)
+#year = "2017" 
 base_path = "/data/dust/user/{}/ttalps_cms"
 
 applyScaleFactors = {
@@ -96,11 +102,12 @@ if "ttbarCR" not in skim[0]:
     applyScaleFactors["dimuonEff_DSA"][0] is False:
     hist_path += "_noDimuonEffSFs"
 
-hist_path += "_ABCD_ANv10_regionABCD"
+hist_path += "_ABCD_regionABCD_NewSignalSamples"
 
 # this has to be here, otherwise the script will not work:
 sample_path = ""
 output_username = os.environ["USER"]
-input_directory = f"/data/dust/group/cms/ttALPs-desy/{sample_path}/{skim[0]}/"
+#input_directory = f"/data/dust/group/cms/ttALPs-desy/{sample_path}/{skim[0]}/"
+input_directory = f"/data/dust/user/{os.environ['USER']}/ttalps_cms/{sample_path}/{skim[0]}/"
 
 output_hists_dir = f"{base_path.format(output_username)}/{sample_path}/{skim[0]}/{hist_path}/"

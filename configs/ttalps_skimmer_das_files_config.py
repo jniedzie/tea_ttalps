@@ -1,6 +1,6 @@
 from ttalps_samples_list import dasData2016preVFP, dasBackgrounds2016preVFP, dasSignals2016preVFP
 from ttalps_samples_list import dasData2016postVFP, dasBackgrounds2016postVFP, dasSignals2016postVFP
-from ttalps_samples_list import dasData2017, dasBackgrounds2017, dasSignals2017
+from ttalps_samples_list import dasData2017, dasBackgrounds2017, dasSignals2017, dasSignals2017_new
 from ttalps_samples_list import dasData2018, dasBackgrounds2018, dasSignals2018
 
 from ttalps_samples_list import dasData2022preEE, dasBackgrounds2022preEE, dasSignals2022preEE
@@ -8,6 +8,7 @@ from ttalps_samples_list import dasData2022postEE, dasBackgrounds2022postEE, das
 
 from ttalps_samples_list import dasData2023preBPix, dasBackgrounds2023preBPix, dasSignals2023preBPix
 from ttalps_samples_list import dasData2023postBPix, dasBackgrounds2023postBPix, dasSignals2023postBPix
+from ttalps_samples_list import dasSignals2023postBPixPilot
 
 import teaHelpers as tea
 
@@ -25,7 +26,8 @@ output_skim = "skimmed_looseSemimuonic_v3"
 dbs_instance = "prod/phys03"
 # dbs_instance = "prod/global"
 
-dasSamples = dasData2018
+dasSamples = dasSignals2017_new
+dasSamplesyear = dasSignals2017_new
 year = tea.get_year_from_samples(dasSamples.keys())
 
 # For DAS datasets:
@@ -54,7 +56,7 @@ def get_input_output_file_lists():
           f"{base_path}/{path}/{output_skim}/"
           f"{input_file_name}_{input_date_tag}_{input_part}.root"
       )
-      input_output_file_list.append((input_path, output_file, "/dev/null"))
+      input_output_file_list.append((input_path, output_file, "")) #/dev/null
 
     input_output_file_lists.append(input_output_file_list)
 

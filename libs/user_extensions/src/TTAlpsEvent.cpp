@@ -44,9 +44,20 @@ map<string, float> TTAlpsEvent::GetEventWeights() {
 
   nanoEventProcessor->ApplyMETXYcorrections(nanoEvent);
   map<string, float> metXYcorrections = nanoEventProcessor->GetMETXYScaleFactors(nanoEvent, metPtCuts);
-  if (nanoEventProcessor->IsDataEvent(nanoEvent)) return {{"default", metXYcorrections["systematic"]*metJECSFs["systematic"]}};
+    if (nanoEventProcessor->IsDataEvent(nanoEvent)) return {{"default", metXYcorrections["systematic"]*metJECSFs["systematic"]}};
 
-  float genWeight = nanoEventProcessor->GetGenWeight(nanoEvent);
+  // Per-sample generator-level filter efficiency, read once per job from the config (default 1)
+  static const float genEfficiency = [] {
+    float value = 1.0;
+    try {
+      ConfigManager::GetInstance().GetValue("genEfficiency", value);
+    } catch (const Exception &e) {
+      warn() << "genEfficiency not specified in config -- will assume 1" << endl;
+    }
+    info() << "Applying gen efficiency: " << value << endl;
+    return value;
+  }();
+  float genWeight = nanoEventProcessor->GetGenWeight(nanoEvent) * genEfficiency;
 
   // NOTE: nanoEventProcessor change "" to "custom" to do cutsom PU SF for 2018
   map<string, float> pileupSF = nanoEventProcessor->GetPileupScaleFactor(nanoEvent, "");
